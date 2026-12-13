@@ -4,6 +4,16 @@
 from algoritmos import fifo, otm, lru
 
 
+# Le o texto da entrada e devolve (quadros, referencias)
+def ler_entrada(texto):
+    # o bloco de notas do windows as vezes coloca um caractere invisivel no inicio
+    texto = texto.replace("\ufeff", "")
+    # split() ignora espacos no fim das linhas e linhas vazias
+    numeros = [int(x) for x in texto.split()]
+    # o primeiro numero e a quantidade de quadros, o resto sao as referencias
+    return numeros[0], numeros[1:]
+
+
 # Le os quadros e as referencias, roda FIFO, OTM e LRU e imprime uma linha para cada um
 def main():
     raise NotImplementedError
