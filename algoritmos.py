@@ -26,9 +26,30 @@ def fifo(quadros, referencias):
     return faltas
 
 
+# Posicao do proximo uso da pagina depois da posicao i; se ela nao volta mais, devolve infinito
+def proximo_uso(referencias, i, pagina):
+    for j in range(i + 1, len(referencias)):
+        if referencias[j] == pagina:
+            return j
+    return float("inf")
+
+
 # Quando a memoria enche, sai a pagina que vai demorar mais para ser usada de novo
 def otm(quadros, referencias):
-    raise NotImplementedError
+    memoria = set()  # paginas que estao na ram agora
+    faltas = 0
+
+    for i, pagina in enumerate(referencias):
+        if pagina in memoria:
+            continue
+        faltas += 1
+        # memoria cheia: olha o futuro e tira a pagina cujo proximo uso esta mais longe
+        if len(memoria) == quadros:
+            vitima = max(memoria, key=lambda p: proximo_uso(referencias, i, p))
+            memoria.remove(vitima)
+        memoria.add(pagina)
+
+    return faltas
 
 
 # Quando a memoria enche, sai a pagina que ficou mais tempo sem uso
