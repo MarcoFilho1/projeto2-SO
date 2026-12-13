@@ -54,4 +54,18 @@ def otm(quadros, referencias):
 
 # Quando a memoria enche, sai a pagina que ficou mais tempo sem uso
 def lru(quadros, referencias):
-    raise NotImplementedError
+    memoria = []  # paginas que estao na ram; a do inicio e a usada ha mais tempo, a do fim a mais recente
+    faltas = 0
+
+    for pagina in referencias:
+        if pagina in memoria:
+            # acerto: tira da posicao atual para colocar no fim, como a mais recente
+            memoria.remove(pagina)
+        else:
+            faltas += 1
+            # memoria cheia: tira a pagina usada ha mais tempo
+            if len(memoria) == quadros:
+                memoria.pop(0)
+        memoria.append(pagina)
+
+    return faltas
