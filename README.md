@@ -20,6 +20,14 @@ OTM 6
 LRU 8
 ```
 
+## Testes
+
+```
+python3 -m unittest
+```
+
+Os casos de ponta a ponta ficam em `casos/`: `N.in` e a saida esperada `N.out`.
+
 ## Prazo
 
 Entrega do .ZIP pelo SIGAA ate 15/12/2026, 23:59.

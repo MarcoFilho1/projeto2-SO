@@ -1,3 +1,4 @@
+# Equipe: Marco Antonio de Vasconcelos Souza Filho (20230047533) e Eliabe Rodrigues Pereira (20230047490)
 # Algoritmos de substituicao de paginas: FIFO, OTM e LRU
 #
 # Todos recebem o numero de quadros da RAM e a lista de referencias na ordem do arquivo,
@@ -54,7 +55,8 @@ def otm(quadros, referencias):
 
 # Quando a memoria enche, sai a pagina que ficou mais tempo sem uso
 def lru(quadros, referencias):
-    memoria = []  # paginas que estao na ram; a do inicio e a usada ha mais tempo, a do fim a mais recente
+    # paginas que estao na ram, da usada ha mais tempo (inicio) para a mais recente (fim)
+    memoria = []
     faltas = 0
 
     for pagina in referencias:

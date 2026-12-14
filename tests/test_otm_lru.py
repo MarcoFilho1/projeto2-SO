@@ -1,3 +1,4 @@
+# Equipe: Marco Antonio de Vasconcelos Souza Filho (20230047533) e Eliabe Rodrigues Pereira (20230047490)
 # Testes do OTM e do LRU
 import unittest
 
